@@ -26,3 +26,26 @@
 .app-footer>a span{color:var(--lime)}
 @media(max-width:800px){.app-menu-toggle{display:grid}}
 @media(max-width:520px){.app-menu-toggle{width:30px;height:30px}.app-credit{display:none}}
+
+/* Consistent Lucide-style 24px outline icon treatment for dashboard controls. */
+.app-nav-link .nav-icon{width:18px;height:18px;display:grid;place-items:center;flex:none;color:#879a8f}
+.app-nav-link .nav-icon svg,.device-icon svg,.device-select-icon svg,.device-status-symbol svg,.app-menu-toggle svg,.theme-toggle svg,.demo-banner-icon svg,.control-icon svg,.button-icon svg,.control-footnote>span svg,.activity-mark svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app-nav-link.active .nav-icon{color:var(--lime)}
+.device-icon svg,.device-select-icon svg,.device-status-symbol svg{width:19px;height:19px}
+.app-menu-toggle{width:38px;height:38px;display:none;place-items:center;padding:0;cursor:pointer}
+.app-menu-toggle svg{width:20px;height:20px}
+.theme-toggle{display:grid;place-items:center;padding:0}
+.theme-toggle svg{width:16px;height:16px}
+.demo-banner-icon svg{width:15px;height:15px}
+.select-chevron svg{width:14px;height:14px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.control-icon svg{width:16px;height:16px}
+.button-icon svg{width:13px;height:13px}
+.load-button .button-icon{display:grid;place-items:center}
+.control-footnote>span svg{width:12px;height:12px}
+.activity-mark svg{width:13px;height:13px}
+.app-credit{color:#91a197}
+.app-credit a{color:var(--lime);text-decoration:none;transition:color .2s}
+.app-credit a:hover{color:#fff}
+.app-footer>a span{color:var(--lime)}
+@media(max-width:800px){.app-menu-toggle{display:grid}}
+@media(max-width:520px){.app-menu-toggle{width:30px;height:30px}.app-credit{display:none}}
