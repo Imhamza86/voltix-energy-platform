@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a1d">
+  <meta name="description" content="VOLTIX prototype safety scope, limitations and responsible development boundaries.">
+  <title>Safety scope — VOLTIX</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./site.js"></script>
+  <style>
+    .safety-page{padding:76px 0 112px;max-width:850px}.safety-page h1{font-size:clamp(42px,7vw,68px);line-height:1.02;letter-spacing:-.07em;margin:24px 0}.safety-page .intro{font-size:17px;line-height:1.8;color:#64736d;max-width:700px}.safety-block{padding:28px 0;border-top:1px solid #d8e0d8}.safety-block h2{font-size:22px;letter-spacing:-.04em;margin:0 0 12px}.safety-block p,.safety-block li{font-size:14px;line-height:1.85;color:#64736d}.safety-block ul{padding-left:20px}.safety-alert{margin:32px 0;padding:22px 24px;background:#111a1d;color:#edf3ee;border-left:3px solid #c6ef73}.safety-alert strong{display:block;font:600 10px var(--mono);letter-spacing:.12em;color:#c6ef73;margin-bottom:9px}.safety-alert p{font-size:14px;line-height:1.8;margin:0;color:#d2ddd5}.safety-back{display:inline-flex;margin-top:24px;color:#24745c;font-weight:700;font-size:13px}
+    @media(max-width:640px){.safety-page{padding:52px 0 76px}.safety-block{padding:23px 0}.safety-alert{padding:18px}}
+  </style>
+</head>
+<body class="marketing">
+  <header class="site-header">
+    <a class="wordmark" href="./index.html" aria-label="VOLTIX home"><span class="brand-mark">V</span><span>VOLTIX</span><span class="brand-period">.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav">
+      <a href="./index.html#platform">Platform</a><a href="./index.html#workflow">How it works</a><a href="./safety.html" aria-current="page">Safety</a>
+      <a class="nav-cta" href="./app.html">Open dashboard <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main class="section-wrap safety-page">
+    <div class="section-kicker">VOLTIX / RESPONSIBLE DEVELOPMENT</div>
+    <h1>Safety is part<br>of the <span style="color:#24745c">design.</span></h1>
+    <p class="intro">VOLTIX is an early-stage engineering project. This page explains the boundaries of the first prototype and what must be verified before any physical circuit is assembled or powered.</p>
+    <div class="safety-alert"><strong>LOW-VOLTAGE DC PROTOTYPE ONLY</strong><p>Do not connect this prototype to household mains, wall outlets, building wiring or any exposed high-voltage source. The current public dashboard is simulated and is not connected to a physical device.</p></div>
+    <section class="safety-block"><h2>What the first prototype is intended to do</h2><p>The initial experiment is limited to monitoring one low-voltage DC circuit using an ESP32 and a suitable current/voltage sensor, with a separately reviewed switching arrangement. The exact components, ratings, protection and wiring must be confirmed before construction.</p></section>
+    <section class="safety-block"><h2>What VOLTIX is not</h2><ul><li>Not a household mains energy monitor.</li><li>Not a certified electricity meter or billing instrument.</li><li>Not a safety-certified switching controller.</li><li>Not evidence that a physical device is online or has changed state.</li><li>Not a substitute for qualified electrical review or safe laboratory practice.</li></ul></section>
+    <section class="safety-block"><h2>Measurement limitations</h2><p>An INA219-based prototype is subject to the sensor module, shunt resistor, calibration, wiring resistance, sampling rate, operating range and thermal conditions. Readings must be validated against an appropriate reference instrument before accuracy claims are made. No billing-grade accuracy is claimed.</p></section>
+    <section class="safety-block"><h2>Control and acknowledgement</h2><p>A user interface request, server acceptance or message delivery does not prove that a physical load switched. VOLTIX must report a physical state change only after receiving and validating an acknowledgement from the intended device. Commands must have authentication, authorization, expiry and replay protection before real control is introduced.</p></section>
+    <section class="safety-block"><h2>Before hardware testing</h2><ul><li>Verify voltage, current, power and thermal ratings for every component.</li><li>Review the complete circuit, isolation, polarity, fusing and switching topology.</li><li>Use a current-limited low-voltage supply and an appropriate test load.</li><li>Inspect wiring and connections before applying power.</li><li>Stop testing if any component overheats, behaves unexpectedly or exceeds its rating.</li></ul><p>Hardware instructions will be published only after the selected components and circuit have been reviewed.</p></section>
+    <section class="safety-block"><h2>Current implementation status</h2><p>The deployed dashboard generates illustrative sample readings in the browser. Its ON/OFF controls modify local demo state only. No backend, physical telemetry path, firmware or hardware switching is currently implemented or tested.</p></section>
+    <a class="safety-back" href="./index.html">← Back to VOLTIX website</a>
+  </main>
+  <footer class="site-footer"><div class="section-wrap footer-inner"><a class="wordmark wordmark-footer" href="./index.html"><span class="brand-mark">V</span><span>VOLTIX</span><span class="brand-period">.</span></a><p>Understand energy. Control intelligently.</p><div class="footer-links"><a href="./app.html">Dashboard</a><a href="./safety.html">Safety</a><a href="https://github.com/Imhamza86/voltix-energy-platform" target="_blank" rel="noreferrer">Repository ↗</a></div><small>© 2026 VOLTIX · EARLY DEVELOPMENT</small></div></footer>
+</body>
+</html>
