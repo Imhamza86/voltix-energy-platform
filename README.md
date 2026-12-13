@@ -1,85 +1,150 @@
+<div align="center">
+
 # VOLTIX
 
-**A connected energy intelligence platform.**
+### Energy, in full view.
 
-VOLTIX is being developed to connect real low-voltage electrical measurements with a web application for live monitoring, energy analysis and verified device control.
+**A connected energy intelligence platform — from electrical signal to verified device action.**
 
-> **Project status:** Foundation / architecture stage. This repository currently contains product and engineering documentation. No working web application, backend, firmware or physical integration is claimed yet.
+<p>
+  <img src="https://img.shields.io/badge/Project-Active%20Development-c6ef73?style=for-the-badge&labelColor=111a1d" alt="Active development">
+  <img src="https://img.shields.io/badge/Prototype-Low--Voltage%20DC-24745c?style=for-the-badge&labelColor=111a1d" alt="Low voltage DC prototype">
+  <img src="https://img.shields.io/badge/Data%20Integrity-Demo%20Clearly%20Labelled-64736d?style=for-the-badge&labelColor=111a1d" alt="Demo clearly labelled">
+</p>
 
-## Product direction
+[Website](https://imhamza86.github.io/voltix-energy-platform/) · [Dashboard demo](https://imhamza86.github.io/voltix-energy-platform/app.html) · [Documentation](docs/) · [Report an issue](https://github.com/Imhamza86/voltix-energy-platform/issues)
 
-The first milestone targets one ESP32-based low-voltage DC monitor with an INA219 sensor and a safely rated switching circuit.
+</div>
 
-The intended product loop: measure voltage and current; calculate power and accumulated energy; transmit timestamped telemetry; visualize readings and freshness; accept an authenticated ON/OFF request; deliver it to the device; and report the resulting physical state.
+---
 
-VOLTIX distinguishes simulated data from physical measurements. Demo readings will always be labelled as simulated.
+> [!IMPORTANT]
+> **Early development.** The public website and dashboard are frontend demonstrations. Dashboard readings are simulated; no physical device, production backend, or live hardware command path is connected. The architecture below describes the intended first release, not completed integrations.
 
-## v0.1 scope
+## The idea
 
-- One device and one low-voltage DC measurement channel.
-- Voltage, current, power and accumulated energy.
-- Device connectivity and data freshness.
-- Historical telemetry visualisation.
-- Verified load-control command lifecycle.
-- Explicit demo mode for development.
-- Reproducible setup, tests and hardware documentation.
+Energy data is useful when people can understand it — and when a device action can be verified rather than merely requested.
 
-Household mains monitoring, billing-grade accuracy, multi-site management, forecasting and automation are outside the first release.
+VOLTIX is being developed to bring low-voltage electrical measurements, time-based insight, device status, and controlled outputs into one coherent workspace.
 
-## Architecture
+The first milestone is deliberately narrow: one low-voltage DC monitoring node, one web dashboard, and a trustworthy telemetry-to-command lifecycle.
 
-- **Web:** Next.js, React, TypeScript and a responsive design system.
-- **Backend:** Supabase PostgreSQL, authentication, server-side functions and Realtime.
-- **Device transport:** Authenticated HTTPS for ESP32 telemetry, command polling and acknowledgements.
-- **Firmware:** ESP32 Arduino framework and C/C++.
-- **Sensor:** INA219, subject to module and circuit rating verification.
-- **Testing:** Unit and integration tests for measurement calculations, payload validation and command state transitions.
+## What VOLTIX is working toward
 
-See [System Architecture](docs/architecture/system-overview.md) and [ADR 0001 — Device Transport](docs/decisions/0001-device-transport.md).
+| Capability | First-release intent |
+| --- | --- |
+| Electrical measurement | Voltage, current, instantaneous power, accumulated energy |
+| Device visibility | Connection state, source provenance, timestamp and data freshness |
+| Energy history | Time-series view with clear units |
+| Output control | Authenticated ON/OFF request with device acknowledgement |
+| Data integrity | Simulated and physical readings remain clearly distinguishable |
+| Safety boundary | Low-voltage DC experimentation only |
 
-## Repository map
+### The intended system loop
 
-- `docs/product/`: product requirements and acceptance criteria.
-- `docs/architecture/`: system architecture.
-- `docs/decisions/`: Architecture Decision Records.
-- `docs/development/`: roadmap and development notes.
-- `.github/`: issue and pull request templates.
+<div align="center">
 
-Application and firmware directories will be introduced when implementation begins; empty placeholder directories are intentionally avoided.
+`LOW-VOLTAGE DC` → `SENSOR NODE` → `SECURE TELEMETRY` → `ENERGY WORKSPACE`  
+`DEVICE ACKNOWLEDGEMENT` ← `OUTPUT CONTROL` ← `AUTHENTICATED COMMAND`
 
-## Project documentation
+</div>
 
-- [Product requirements](docs/product/requirements.md)
-- [System architecture](docs/architecture/system-overview.md)
-- [Device transport decision](docs/decisions/0001-device-transport.md)
-- [Engineering roadmap](docs/development/roadmap.md)
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
-- [Changelog](CHANGELOG.md)
+**Proposed first-release components**
 
-## Development status
+- **Device:** ESP32-based controller.
+- **Measurement:** INA219 current/voltage sensor module, pending exact module and circuit rating verification.
+- **Application:** responsive web dashboard.
+- **Backend:** planned authenticated API and persistent telemetry store.
+- **Control:** command lifecycle with explicit device acknowledgement and reported physical state.
 
-| Area | Status |
-|---|---|
-| Product definition | Initial baseline documented |
-| Architecture | Proposed; integration validation pending |
-| Web application | Not implemented |
-| Backend and database | Not implemented |
+The current repository contains a static website, demo dashboard, and product/engineering documentation. The production application, backend, firmware, and physical integration remain future implementation work.
+
+## Current experience
+
+- Public product website explaining the platform and its safety boundary.
+- Responsive dashboard with simulated voltage, current, power, and energy values.
+- Demo-only load controls that change local simulation state.
+- Simulated power-history chart and activity stream.
+- Explicit demo labels so sample data cannot be mistaken for hardware telemetry.
+
+[Open the website](https://imhamza86.github.io/voltix-energy-platform/) · [Open the dashboard](https://imhamza86.github.io/voltix-energy-platform/app.html)
+
+## Engineering principles
+
+1. **Source transparency.** Every reading must identify whether it is simulated or device-reported.
+2. **Freshness over false confidence.** Timestamps, stale states, and offline states are first-class interface information.
+3. **A command is not an outcome.** A physical state change is successful only after device acknowledgement.
+4. **Safety before scope.** The first prototype is low-voltage DC only.
+5. **Evidence over claims.** Accuracy, uptime, integrations, and readiness are not claimed without measurement and verification.
+
+## Repository structure
+
+```text
+.
+├── .github/                 # Workflows and contribution templates
+├── docs/
+│   ├── architecture/        # System design and boundaries
+│   ├── decisions/           # Architecture decision records
+│   ├── development/         # Roadmap and engineering notes
+│   └── product/             # Requirements and acceptance criteria
+├── site/
+│   ├── app.html             # Demo dashboard
+│   ├── app.js               # Client-side demo behavior
+│   ├── index.html           # Public product website
+│   ├── site.js              # Public-site navigation
+│   └── styles.css           # Site and dashboard styling
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── README.md
+└── SECURITY.md
+```
+
+## Project status
+
+| Workstream | Status |
+| --- | --- |
+| Product direction and first-release scope | Documented |
+| System architecture and transport decision | Proposed; validation pending |
+| Public website | Frontend implemented |
+| Dashboard | Frontend demo implemented; simulated data only |
+| Authentication and production backend | Not implemented |
 | ESP32 firmware | Not implemented |
-| Hardware prototype | Not assembled |
-| Physical two-way integration | Not tested |
-| Release | No release published |
+| Physical hardware prototype | Not assembled |
+| End-to-end telemetry and verified control | Not implemented or tested |
+| Production release | Not released |
 
-## Hardware safety and measurement limits
+See the [engineering roadmap](docs/development/roadmap.md) for planned work.
 
-The initial prototype is restricted to low-voltage DC. Do not connect it to exposed household mains. Component ratings, switching topology, wiring and protection must be reviewed before assembly and power-on.
+## Safety and measurement limits
 
-An INA219-based prototype is not a certified household electricity meter. Accuracy depends on the module, shunt, calibration, wiring, sampling and operating conditions. VOLTIX will document these limitations rather than imply billing-grade accuracy.
+The first prototype is restricted to **low-voltage DC experimentation**. Do not connect this project to exposed household mains. Switching components, wiring, current limits, protection, enclosure, and power arrangements must be reviewed against the actual parts and operating conditions before assembly.
 
-## Contributing
+An INA219-based prototype is not a certified household electricity meter. Measurement accuracy depends on the specific module, shunt resistance, calibration, wiring, sampling, temperature, and load conditions. VOLTIX will not present prototype readings as billing-grade measurements.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Substantial work should begin with an issue and clear acceptance criteria. Pull requests should report exact verification steps and distinguish simulated tests from physical hardware tests.
+## Development and contribution
 
-## License
+The repository is evolving in small, reviewable steps.
 
-No license has been selected yet. Until a license is added, standard copyright applies and reuse permissions should not be assumed.
+1. Read the [product requirements](docs/product/requirements.md).
+2. Review the [system overview](docs/architecture/system-overview.md) and [device transport ADR](docs/decisions/0001-device-transport.md).
+3. Open or discuss an issue for substantial changes.
+4. Keep pull requests focused and include the exact checks performed.
+5. Distinguish automated/simulated verification from tests on physical hardware.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## Maintainer
+
+**Hamja Shaikh** — project creator and current maintainer.
+
+VOLTIX is currently developed by one maintainer. No additional team members or institutional affiliations are implied.
+
+---
+
+<div align="center">
+
+**VOLTIX** · Understand energy. Control intelligently.
+
+<sub>Built by <a href="https://github.com/Imhamza86">Hamja Shaikh</a> · Early development · 2026</sub>
+
+</div>
