@@ -6,6 +6,9 @@ All notable project changes will be documented here. The format follows Keep a C
 
 ### Added
 
+- Added a public safety and prototype-scope page to the website.
+- Updated the repository overview to reflect the deployed GitHub Pages demo and actual implementation boundaries.
+
 - Initial product requirements for the VOLTIX v0.1 connected energy monitor.
 - Initial system architecture and HTTPS device transport decision.
 - Engineering roadmap and contribution guidance.
