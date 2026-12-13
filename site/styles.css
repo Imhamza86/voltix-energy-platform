@@ -25,7 +25,7 @@
 .app-credit a:hover{color:#fff}
 .app-footer>a span{color:var(--lime)}
 @media(max-width:800px){.app-menu-toggle{display:grid}}
-@media(max-width:520px){.app-menu-toggle{width:30px;height:30px}.app-credit{display:none}}
+@media(max-width:520px){.app-menu-toggle{width:30px;height:30px}.app-credit{display:inline}}
 
 /* Consistent Lucide-style 24px outline icon treatment for dashboard controls. */
 .app-nav-link .nav-icon{width:18px;height:18px;display:grid;place-items:center;flex:none;color:#879a8f}
