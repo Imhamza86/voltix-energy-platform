@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="VOLTIX turns electrical measurements into a clearer picture of energy, device activity and connected control.">
+  <meta property="og:title" content="VOLTIX — Energy, in full view.">
+  <meta property="og:description" content="Understand the signal. See the pattern. Know what actually happened.">
+  <meta property="og:type" content="website">
+  <title>VOLTIX — Energy, in full view (Preview)</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./landing.css">
+  <script defer src="./landing.js"></script>
+</head>
+<body class="voltix-site">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="VOLTIX home">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 5h7l4 12 4-12h6L16 24h-3L4 5Z" fill="currentColor"/></svg></span>
+        <span class="brand-name">VOLTIX<span>.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#platform">Platform</a>
+        <a href="#system">How it works</a>
+        <a href="#principles">Our approach</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="release-label"><i></i> EARLY ACCESS / 0.1</span>
+        <a class="nav-cta" href="../app.html">Explore dashboard <span aria-hidden="true">↗</span></a>
+        <button class="menu-trigger" id="menu-trigger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu-top"><span>EXPLORE VOLTIX</span><span class="mono">MENU / 001</span></div>
+      <nav aria-label="Mobile navigation">
+        <a href="#platform"><span>01</span> Platform <b>↗</b></a>
+        <a href="#system"><span>02</span> How it works <b>↗</b></a>
+        <a href="#principles"><span>03</span> Our approach <b>↗</b></a>
+        <a href="../app.html"><span>04</span> Energy dashboard <b>↗</b></a>
+      </nav>
+      <div class="mobile-menu-foot"><span>MEASURE / UNDERSTAND / CONTROL</span><span>BUILT IN THE OPEN.</span></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-inner shell">
+        <div class="hero-copy" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-mark"></span> ENERGY INTELLIGENCE, CONNECTED</div>
+          <h1>Energy,<br><em>in full view.</em></h1>
+          <p class="hero-intro">A clearer way to understand electrical activity. Read the signal, follow what changes, and build toward control you can actually verify.</p>
+          <div class="hero-actions">
+            <a class="button button-lime" href="../app.html">Enter the command centre <span aria-hidden="true">↗</span></a>
+            <a class="quiet-link" href="#system">Explore the system <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta"><span class="meta-pulse"></span><span>FIRST RELEASE</span><i></i><span>LOW-VOLTAGE DC PROTOTYPE</span><i></i><span>IN DEVELOPMENT</span></div>
+        </div>
+
+        <div class="hero-art" data-reveal data-delay="120" aria-label="Conceptual diagram of a VOLTIX sensor node sending electrical measurements to a dashboard">
+          <div class="art-top"><span>LIVE SYSTEM MAP</span><span class="mono">FIG. 01 — CONCEPT</span></div>
+          <div class="art-stage">
+            <svg class="signal-map" viewBox="0 0 640 520" fill="none" aria-hidden="true">
+              <path d="M40 262H167V142H283V262H390V174H566" stroke="#62766a" stroke-width="1.2" stroke-dasharray="3 8"/>
+              <path d="M167 262V398H333V342H566" stroke="#62766a" stroke-width="1.2" stroke-dasharray="3 8"/>
+              <path d="M283 142V67H470V174" stroke="#62766a" stroke-width="1.2" stroke-dasharray="3 8"/>
+              <circle cx="167" cy="262" r="4" fill="#d5ff70"/><circle cx="283" cy="142" r="4" fill="#d5ff70"/><circle cx="390" cy="262" r="4" fill="#d5ff70"/><circle cx="470" cy="174" r="4" fill="#d5ff70"/>
+              <path d="M40 262h34m492-88h28m-28 168h28" stroke="#d5ff70" stroke-width="2"/>
+            </svg>
+            <div class="node-card">
+              <div class="node-top"><span class="node-led"></span><span>VOLTIX / NODE 01</span><span class="mono">DC</span></div>
+              <div class="chip-wrap"><div class="chip"><span>ESP</span><strong>32</strong><small>CONTROLLER</small></div></div>
+              <div class="node-bottom"><span>01 / SENSE</span><span>02 / SEND</span></div>
+            </div>
+            <div class="signal-tag"><span class="signal-tag-line"></span><span>TELEMETRY STREAM</span></div>
+            <div class="telemetry-card">
+              <div class="telemetry-head"><span>ENERGY SNAPSHOT</span><span class="demo-chip">SIMULATED</span></div>
+              <div class="telemetry-value"><div><small>INSTANT POWER</small><strong>18.4<span>W</span></strong></div><div class="sparkline"><svg viewBox="0 0 132 44" preserveAspectRatio="none" aria-hidden="true"><path d="M1 33 13 29 24 32 36 16 48 22 60 11 72 19 84 8 96 15 108 6 120 12 131 3" stroke="#d5ff70" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+              <div class="telemetry-stats"><span>VOLTAGE <b>12.1 V</b></span><span>CURRENT <b>1.52 A</b></span></div>
+              <div class="telemetry-foot"><span class="tiny-dot"></span> GENERATED DEMO READING</div>
+            </div>
+            <div class="art-coordinate mono">PUNE, IN / ENGINEERING PREVIEW</div>
+            <div class="art-legend"><span><i></i> MEASURE</span><span><i></i> TRANSMIT</span><span><i></i> UNDERSTAND</span></div>
+          </div>
+          <div class="art-bottom"><span>01 / HARDWARE CONCEPT</span><span>02 / DIGITAL INTERFACE</span><span>NOT CONNECTED TO PHYSICAL DEVICE</span></div>
+        </div>
+        <div class="hero-index"><span>01</span><span class="index-rule"></span><span>SEE THE WHOLE SIGNAL</span></div>
+      </div>
+    </section>
+
+    <section class="signal-band" aria-label="The four measurement categories">
+      <div class="shell signal-band-inner">
+        <div class="signal-band-label"><span>THE FUNDAMENTALS</span><strong>Four signals.<br>One clear picture.</strong></div>
+        <div class="signal-item"><span>01 / POTENTIAL</span><strong>V</strong><small>Voltage</small></div>
+        <div class="signal-item"><span>02 / FLOW</span><strong>A</strong><small>Current</small></div>
+        <div class="signal-item"><span>03 / DEMAND</span><strong>W</strong><small>Power</small></div>
+        <div class="signal-item"><span>04 / ACCUMULATION</span><strong>Wh</strong><small>Energy</small></div>
+      </div>
+    </section>
+
+    <section class="platform-section section-pad shell" id="platform">
+      <div class="section-intro" data-reveal>
+        <div class="eyebrow dark-eyebrow"><span class="eyebrow-mark"></span> 01 / THE PLATFORM</div>
+        <div class="intro-layout"><h2>From raw readings<br>to <em>real understanding.</em></h2><p>Energy data is only useful when it tells you something. VOLTIX is being built around the details that make electrical activity easier to read, interpret and act on.</p></div>
+      </div>
+      <div class="capability-grid">
+        <article class="capability capability-featured" data-reveal>
+          <div class="cap-top"><span>CAPABILITY / 01</span><span class="cap-index">↗</span></div>
+          <div class="cap-graphic graphic-wave"><svg viewBox="0 0 360 112" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82 25 76 48 85 72 42 98 54 122 27 148 43 174 18 200 35 224 12 250 27 274 7 300 24 330 4 360 16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M0 82 25 76 48 85 72 42 98 54 122 27 148 43 174 18 200 35 224 12 250 27 274 7 300 24 330 4 360 16V112H0Z" fill="currentColor" opacity=".08"/></svg><span class="graphic-axis">SIGNAL / 60 SEC</span></div>
+          <h3>See the signal.</h3><p>Bring voltage, current, power and accumulated energy into one focused view. Know what is being measured and where it came from.</p><div class="cap-foot"><span>MEASUREMENT</span><span>01 — 04</span></div>
+        </article>
+        <article class="capability" data-reveal data-delay="90">
+          <div class="cap-top"><span>CAPABILITY / 02</span><span class="cap-index">⌁</span></div>
+          <div class="cap-graphic graphic-bars"><i style="--bar:35%"></i><i style="--bar:57%"></i><i style="--bar:44%"></i><i style="--bar:82%"></i><i style="--bar:63%"></i><i style="--bar:94%"></i><i style="--bar:72%"></i><i style="--bar:100%"></i><i style="--bar:66%"></i><i style="--bar:85%"></i><span class="graphic-axis">TIME / PATTERN / CHANGE</span></div>
+          <h3>Understand the pattern.</h3><p>Follow readings over time. Inspect freshness, gaps and source so the dashboard never confuses a sample with a live measurement.</p><div class="cap-foot"><span>CONTEXT</span><span>TIME SERIES</span></div>
+        </article>
+        <article class="capability" data-reveal data-delay="180">
+          <div class="cap-top"><span>CAPABILITY / 03</span><span class="cap-index">⌖</span></div>
+          <div class="cap-graphic graphic-control"><div class="control-rail"><span class="control-knob"></span></div><span class="control-state">ACKNOWLEDGED STATE<br><b>ONLY AFTER DEVICE REPLY</b></span></div>
+          <h3>Act with confidence.</h3><p>Request a low-voltage load change and wait for the device to acknowledge its actual state. A sent command is not a completed action.</p><div class="cap-foot"><span>VERIFIED CONTROL</span><span>DEVICE ACK</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="system-section" id="system">
+      <div class="shell section-pad">
+        <div class="section-intro light-intro" data-reveal>
+          <div class="eyebrow"><span class="eyebrow-mark"></span> 02 / HOW IT WORKS</div>
+          <div class="intro-layout"><h2>A connected loop.<br><em>Every step accounted for.</em></h2><p>One clear responsibility at each layer — from the electrical circuit to the interface. The architecture below is the intended direction, not a claim of a completed hardware system.</p></div>
+        </div>
+        <div class="system-flow" data-reveal>
+          <div class="system-step"><span class="system-number">01</span><div class="system-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17h7l4-10 5 18 4-8h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Measure</h3><p>Sensor reads a low-voltage DC circuit.</p><span class="system-tech">INA219 / DC</span></div>
+          <div class="system-arrow" aria-hidden="true">→</div>
+          <div class="system-step"><span class="system-number">02</span><div class="system-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 12h10M11 17h10M11 22h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>Transmit</h3><p>ESP32 sends timestamped telemetry securely.</p><span class="system-tech">ESP32 / HTTPS</span></div>
+          <div class="system-arrow" aria-hidden="true">→</div>
+          <div class="system-step"><span class="system-number">03</span><div class="system-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V7m0 18h23M9 20l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Understand</h3><p>Dashboard shows readings, history and freshness.</p><span class="system-tech">WEB / DATA</span></div>
+          <div class="system-arrow" aria-hidden="true">→</div>
+          <div class="system-step"><span class="system-number">04</span><div class="system-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 16h18m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="16" r="2" fill="currentColor"/></svg></div><h3>Control</h3><p>Device confirms the physical state change.</p><span class="system-tech">COMMAND / ACK</span></div>
+        </div>
+        <div class="architecture-disclaimer"><span class="disclaimer-symbol">i</span><p><strong>Architecture in development.</strong> The current public dashboard is a browser simulation. No ESP32, backend, physical telemetry or switching circuit is connected.</p><a href="../app.html">See the demo <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="workspace-section shell section-pad" data-reveal>
+      <div class="workspace-copy">
+        <div class="eyebrow dark-eyebrow"><span class="eyebrow-mark"></span> 03 / THE WORKSPACE</div>
+        <h2>One view.<br><em>Less guesswork.</em></h2>
+        <p>The Energy Command Centre brings essential readings, a power history view, device status and a clearly separated demo control into one place.</p>
+        <a class="button button-dark" href="../app.html">Explore the demo <span aria-hidden="true">↗</span></a>
+        <span class="workspace-note"><i></i> SIMULATED DATA / NO HARDWARE CONNECTED</span>
+      </div>
+      <div class="workspace-visual">
+        <div class="workspace-frame">
+          <div class="frame-top"><span class="frame-brand"><b>V</b> VOLTIX</span><span class="frame-env"><i></i> DEMO ENVIRONMENT</span><span class="frame-menu">•••</span></div>
+          <div class="frame-content">
+            <div class="frame-heading"><div><small>ENERGY / OVERVIEW</small><h3>Energy overview<span>.</span></h3></div><span class="frame-device">NODE 01 / SIMULATED</span></div>
+            <div class="frame-metrics">
+              <div><small>VOLTAGE</small><strong>12.08 <i>V</i></strong><span>DC input</span></div>
+              <div><small>CURRENT</small><strong>1.46 <i>A</i></strong><span>Load current</span></div>
+              <div><small>POWER</small><strong>17.6 <i>W</i></strong><span>Instantaneous</span></div>
+            </div>
+            <div class="frame-chart-head"><span>POWER HISTORY</span><span>LAST 60 MIN</span></div>
+            <div class="frame-chart"><svg viewBox="0 0 520 130" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="chartfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d5ff70" stop-opacity=".22"/><stop offset="1" stop-color="#d5ff70" stop-opacity="0"/></linearGradient></defs><path d="M0 103 29 96 58 100 87 72 116 81 145 57 174 69 203 48 232 59 261 37 290 48 319 29 348 42 377 23 406 36 435 18 464 29 493 11 520 19V130H0Z" fill="url(#chartfill)"/><path d="M0 103 29 96 58 100 87 72 116 81 145 57 174 69 203 48 232 59 261 37 290 48 319 29 348 42 377 23 406 36 435 18 464 29 493 11 520 19" fill="none" stroke="#d5ff70" stroke-width="2"/></svg></div>
+            <div class="frame-chart-axis"><span>60 MIN AGO</span><span>30 MIN</span><span>NOW</span></div>
+            <div class="frame-status"><span><i></i> DEVICE / SIMULATED</span><span>LAST UPDATE / SAMPLE</span><span>LOAD / OFF</span></div>
+          </div>
+        </div>
+        <div class="workspace-stamp mono">INTERFACE PREVIEW / 001</div>
+      </div>
+    </section>
+
+    <section class="principles-section" id="principles">
+      <div class="shell principles-inner">
+        <div class="principles-heading" data-reveal><div class="eyebrow"><span class="eyebrow-mark"></span> 04 / OUR APPROACH</div><h2>Trust is built<br><em>into the details.</em></h2></div>
+        <div class="principle-list" data-reveal>
+          <article><span>01</span><div><h3>Source is never hidden.</h3><p>Every reading should make it clear whether it is simulated or from a physical device.</p></div><b>PROVENANCE</b></article>
+          <article><span>02</span><div><h3>Freshness matters.</h3><p>A value without a timestamp can create false confidence. Stale and offline states belong in the interface.</p></div><b>VISIBILITY</b></article>
+          <article><span>03</span><div><h3>Commands need confirmation.</h3><p>A request is not a result. Physical state changes must be acknowledged by the device.</p></div><b>ACCOUNTABILITY</b></article>
+          <article><span>04</span><div><h3>Safety sets the boundary.</h3><p>The first prototype is limited to low-voltage DC experimentation. It is not a mains monitor or certified meter.</p></div><b>RESPONSIBILITY</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="closing-grid"></div>
+      <div class="shell closing-inner" data-reveal>
+        <div class="eyebrow"><span class="eyebrow-mark"></span> VOLTIX / FIRST RELEASE</div>
+        <h2>See the signal.<br><em>Start with clarity.</em></h2>
+        <p>Explore the current interface as we build the real connected system, one verified layer at a time.</p>
+        <a class="button button-lime" href="../app.html">Open Energy Command Centre <span aria-hidden="true">↗</span></a>
+        <span class="closing-caption">DEMO ONLY / SIMULATED READINGS / NO PHYSICAL DEVICE CONNECTED</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-main">
+      <div class="footer-brand-col"><a class="brand footer-brand" href="./index.html"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 5h7l4 12 4-12h6L16 24h-3L4 5Z" fill="currentColor"/></svg></span><span class="brand-name">VOLTIX<span>.</span></span></a><p>Understand energy.<br>Control intelligently.</p></div>
+      <div class="footer-col"><span>EXPLORE</span><a href="#platform">Platform</a><a href="#system">How it works</a><a href="#principles">Our approach</a></div>
+      <div class="footer-col"><span>PROJECT</span><a href="../app.html">Dashboard demo</a><a href="https://github.com/Imhamza86/voltix-energy-platform" target="_blank" rel="noopener noreferrer">Open repository ↗</a><a href="https://github.com/Imhamza86/voltix-energy-platform/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security policy ↗</a></div>
+      <div class="footer-note"><span class="footer-orbit">V</span><p>Built in the open.<br>Measured honestly.</p><span class="mono">EARLY DEVELOPMENT / 0.1</span></div>
+    </div>
+    <div class="shell footer-bottom"><span>© 2026 VOLTIX</span><span>AN INDEPENDENT ENERGY-TECH PROJECT</span><a href="#top">BACK TO TOP ↑</a></div>
+  </footer>
+</body>
+</html>
