@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a1d"><meta name="description" content="VOLTIX Energy Command Centre — clearly labelled demo environment.">
+  <title>Energy overview — VOLTIX</title><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css"><script defer src="./app.js"></script>
+</head>
+<body class="app-body">
+  <div class="app-layout">
+    <aside class="app-sidebar" id="app-sidebar">
+      <a class="wordmark app-wordmark" href="./index.html"><span class="brand-mark">V</span><span>VOLTIX</span><span class="brand-period">.</span></a>
+      <div class="sidebar-caption">WORKSPACE</div>
+      <nav class="app-nav" aria-label="Application navigation">
+        <a class="app-nav-link active" href="./app.html"><span>▦</span> Overview</a>
+        <a class="app-nav-link" href="./app.html#device"><span>⌁</span> Device <small>DEMO</small></a>
+        <a class="app-nav-link" href="./app.html#history"><span>⌗</span> History</a>
+        <a class="app-nav-link" href="./app.html#activity"><span>↳</span> Activity</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-device"><span class="device-icon">⌁</span><div><b>VOLTIX NODE 01</b><small>SIMULATED DEVICE</small></div><span class="device-dot"></span></div><a href="./index.html" class="back-link">← Back to website</a></div>
+    </aside>
+    <main class="app-main">
+      <header class="app-topbar"><button class="app-menu-toggle" id="app-menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="app-breadcrumb">WORKSPACE <span>/</span> OVERVIEW</div><div class="topbar-right"><span class="environment-label"><i></i> DEMO ENVIRONMENT</span><button class="theme-toggle" id="theme-toggle" aria-label="Switch theme" title="Switch theme">◐</button><div class="avatar">V</div></div></header>
+      <div class="demo-banner"><span class="demo-banner-icon">!</span><div><strong>DEMO MODE — SIMULATED READINGS</strong><p>This dashboard is using generated sample data. No physical hardware is connected and load controls below only change the demo state.</p></div><span class="banner-code">ENV / 001</span></div>
+      <section class="app-content">
+        <div class="app-page-heading"><div><div class="section-kicker">ENERGY / OVERVIEW</div><h1>Energy overview<span class="heading-period">.</span></h1><p>Your electrical activity, in one place.</p></div><div class="device-select"><span class="device-select-icon">⌁</span><div><small>SELECTED DEVICE</small><strong>VOLTIX NODE 01</strong></div><span class="mono">⌄</span></div></div>
+        <section class="device-status-panel" id="device"><div class="device-status-left"><span class="device-status-symbol">⌁</span><div><small>DEVICE STATUS</small><strong><span class="live-dot"></span> Demo device active</strong></div></div><div class="status-divider"></div><div class="status-detail"><small>DATA SOURCE</small><strong>SIMULATED</strong></div><div class="status-detail"><small>LAST UPDATE</small><strong id="last-update">Just now</strong></div><div class="status-detail"><small>LOAD STATE</small><strong id="reported-state">OFF</strong></div></section>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-top"><span>VOLTAGE</span><span class="metric-symbol">V</span></div><div class="metric-value"><strong id="voltage">12.08</strong><span>V</span></div><div class="metric-bottom"><span>DC input</span><span class="metric-origin">DEMO</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>CURRENT</span><span class="metric-symbol">A</span></div><div class="metric-value"><strong id="current">1.46</strong><span>A</span></div><div class="metric-bottom"><span>Load current</span><span class="metric-origin">DEMO</span></div></article>
+          <article class="metric-card metric-primary"><div class="metric-top"><span>INSTANT POWER</span><span class="metric-symbol">W</span></div><div class="metric-value"><strong id="power">17.64</strong><span>W</span></div><div class="metric-bottom"><span>Voltage × current</span><span class="metric-origin">DEMO</span></div></article>
+          <article class="metric-card"><div class="metric-top"><span>ENERGY TODAY</span><span class="metric-symbol">Wh</span></div><div class="metric-value"><strong id="energy">42.8</strong><span>Wh</span></div><div class="metric-bottom"><span>Accumulated demo value</span><span class="metric-origin">DEMO</span></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel chart-panel" id="history"><div class="panel-heading"><div><div class="section-kicker">LIVE SIMULATION</div><h2>Power history</h2><p>Illustrative power readings · watts</p></div><div class="range-tabs" role="group" aria-label="Chart time range"><button class="range-tab active" data-range="1H">1H</button><button class="range-tab" data-range="6H">6H</button><button class="range-tab" data-range="24H">24H</button></div></div><div class="chart-legend"><span><i></i> POWER / W</span><span id="chart-range-label">LAST 60 MINUTES</span></div><div class="chart-wrap"><div class="chart-y-labels"><span>30</span><span>20</span><span>10</span><span>0</span></div><svg id="power-chart" viewBox="0 0 720 220" role="img" aria-label="Simulated power history line chart"><defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6ef73" stop-opacity=".22"/><stop offset="100%" stop-color="#c6ef73" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><path d="M0 15H720M0 75H720M0 135H720M0 195H720"/></g><path id="chart-area" d="" fill="url(#chart-fill)"></path><path id="chart-line" d="" fill="none" stroke="#c6ef73" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="chart-x-labels"><span>START</span><span>+15 MIN</span><span>+30 MIN</span><span>+45 MIN</span><span>NOW</span></div></section>
+          <section class="panel control-panel"><div class="panel-heading"><div><div class="section-kicker">DEVICE OUTPUT</div><h2>Load control</h2><p>Simulated switching only</p></div><span class="control-icon">↗</span></div><div class="load-state"><div><small>REPORTED DEMO STATE</small><strong id="load-state-text">OFF</strong></div><span class="load-state-indicator" id="load-state-indicator"></span></div><p class="control-description">Change the simulated output state. This does not send a command to physical hardware.</p><div class="control-buttons"><button class="load-button load-on" id="load-on" type="button">Turn ON <span>↗</span></button><button class="load-button load-off" id="load-off" type="button">Turn OFF <span>×</span></button></div><div class="command-feedback" id="command-feedback" role="status" aria-live="polite">No demo command issued yet.</div><div class="control-footnote"><span>i</span> Physical control will require an authenticated command and device acknowledgement.</div></section>
+        </div>
+        <section class="panel activity-panel" id="activity"><div class="panel-heading"><div><div class="section-kicker">EVENT STREAM</div><h2>Recent activity</h2><p>Events generated in this demo session</p></div><span class="activity-count" id="activity-count">03 EVENTS</span></div><div class="activity-list" id="activity-list"><div class="activity-row"><span class="activity-mark">↗</span><div><strong>Demo environment initialised</strong><small>Sample device state loaded</small></div><time>NOW</time><span class="activity-tag">DEMO</span></div><div class="activity-row"><span class="activity-mark">⌁</span><div><strong>Telemetry sample generated</strong><small>Voltage, current and power values</small></div><time>NOW</time><span class="activity-tag">DEMO</span></div><div class="activity-row"><span class="activity-mark">▦</span><div><strong>Dashboard session started</strong><small>Local browser simulation</small></div><time>NOW</time><span class="activity-tag">DEMO</span></div></div></section>
+        <footer class="app-footer"><span>VOLTIX / ENERGY INTELLIGENCE</span><span>DEMO BUILD · V0.1</span><a href="./index.html">PUBLIC WEBSITE ↗</a></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
